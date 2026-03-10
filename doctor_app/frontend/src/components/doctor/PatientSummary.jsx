@@ -69,7 +69,7 @@ const PatientSummary = () => {
         <div className="min-h-screen bg-gray-50 pb-24">
             {/* Header */}
             <header className="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
-                <div className="max-w-7xl mx-auto px-6 py-4">
+                <div className="max-w-7xl mx-auto px-4 md:px-6 py-3">
                     <div className="flex items-center gap-6">
                         <button onClick={() => navigate('/doctor/dashboard')} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
                             <ArrowLeft className="w-5 h-5 text-gray-600" />
@@ -94,7 +94,7 @@ const PatientSummary = () => {
                 </div>
             </header>
 
-            <main className="max-w-7xl mx-auto px-6 py-8 space-y-8">
+            <main className="max-w-7xl mx-auto px-4 md:px-6 py-4 md:py-6 space-y-6">
                 {/* 3-Column Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
@@ -179,14 +179,14 @@ const PatientSummary = () => {
                 </div>
 
                 {/* Patient & Doctor Location Map */}
-                <div className="bg-white rounded-[2.5rem] border border-gray-100 p-8 shadow-sm">
-                    <div className="flex items-center gap-4 mb-8">
-                        <div className="p-4 bg-blue-50 text-blue-600 rounded-3xl">
-                            <MapPin className="w-8 h-8" />
+                <div className="bg-white rounded-[1.5rem] border border-gray-100 p-4 shadow-sm">
+                    <div className="flex items-center gap-4 mb-4">
+                        <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl">
+                            <MapPin className="w-6 h-6" />
                         </div>
                         <div>
-                            <h3 className="text-2xl font-bold text-gray-900 tracking-tight">Location Overview</h3>
-                            <p className="text-sm text-gray-500 font-medium tracking-tight">Tracking patient and your current location</p>
+                            <h3 className="text-xl font-bold text-gray-900 tracking-tight">Location Overview</h3>
+                            <p className="text-xs text-gray-500 font-medium tracking-tight">Tracking patient and your current location</p>
                         </div>
                     </div>
                     <MapComponent
@@ -211,7 +211,7 @@ const PatientSummary = () => {
                 </div>
 
                 {/* Clinical Actions & AI Report */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <ClinicalActions />
                     <AIReportAnalysis />
                 </div>

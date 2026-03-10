@@ -15,7 +15,7 @@ const AIReportAnalysis = () => {
 
     return (
         <div className="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden flex flex-col h-full">
-            <div className="p-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+            <div className="p-3 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
                 <h3 className="font-bold text-gray-900 flex items-center gap-2">
                     <Sparkles className="w-5 h-5 text-purple-600" /> AI Report Analysis
                 </h3>
@@ -32,8 +32,8 @@ const AIReportAnalysis = () => {
 
             <div className="flex-1 flex flex-col md:flex-row h-[500px] md:h-auto">
                 {/* Raw Text (40%) */}
-                <div className="md:w-[40%] bg-gray-50 p-6 border-r border-gray-200 overflow-y-auto font-mono text-xs text-gray-600 leading-relaxed">
-                    <h4 className="font-bold text-gray-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                <div className="md:w-[40%] bg-gray-50 p-4 border-r border-gray-200 overflow-y-auto font-mono text-[10px] text-gray-600 leading-relaxed">
+                    <h4 className="font-bold text-gray-400 uppercase tracking-widest mb-3 flex items-center gap-2">
                         <FileText className="w-4 h-4" /> Raw Data
                     </h4>
                     <p>
@@ -55,7 +55,7 @@ const AIReportAnalysis = () => {
                 </div>
 
                 {/* AI Analysis (60%) */}
-                <div className="md:w-[60%] p-6 overflow-y-auto bg-white relative">
+                <div className="md:w-[60%] p-4 overflow-y-auto bg-white relative">
                     {!analyzed ? (
                         <div className="h-full flex flex-col items-center justify-center text-gray-400">
                             <div className="h-16 w-16 bg-purple-50 rounded-full flex items-center justify-center mb-4">
@@ -64,7 +64,7 @@ const AIReportAnalysis = () => {
                             <p className="font-medium">Ready to analyze clinical data</p>
                         </div>
                     ) : (
-                        <div className="space-y-6 animate-fade-in">
+                        <div className="space-y-4 animate-fade-in text-sm">
                             {/* Warning Banner */}
                             <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-3 flex items-center gap-3">
                                 <AlertTriangle className="w-5 h-5 text-yellow-600 shrink-0" />

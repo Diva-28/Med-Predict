@@ -83,12 +83,12 @@ const DoctorConsultations = () => {
     if (loading) return <div className="p-8 text-center text-gray-400 font-medium tracking-tight h-screen flex items-center justify-center">Loading schedule...</div>;
 
     return (
-        <div className="p-8 max-w-7xl mx-auto space-y-8 animate-fade-in relative min-h-screen">
+        <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-6 animate-fade-in relative min-h-screen">
             {/* Visit Pipeline Header */}
 
-            <header className="flex justify-between items-end mb-12 pb-6 border-b border-gray-100">
+            <header className="flex justify-between items-end mb-8 pb-4 border-b border-gray-100">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Consultations</h1>
+                    <h1 className="text-xl font-bold text-gray-900 tracking-tight">Consultations</h1>
                     <p className="text-gray-400 mt-2 font-bold tracking-tight flex items-center gap-2 uppercase text-xs">
                         <span className="block h-1 w-12 bg-blue-500 rounded-full"></span>
                         Ongoing Care Management
@@ -100,11 +100,11 @@ const DoctorConsultations = () => {
                     <div className="relative">
                         <button
                             onClick={handleBellClick}
-                            className={`p-4.5 rounded-2xl transition-all relative border-2 ${showBellDropdown ? 'bg-orange-50 border-orange-200 text-orange-600 ring-4 ring-orange-500/10' : 'bg-white border-transparent text-gray-400 hover:border-gray-100 hover:text-gray-600 shadow-sm'}`}
+                            className={`p-3 rounded-2xl transition-all relative border ${showBellDropdown ? 'bg-orange-50 border-orange-200 text-orange-600 shadow-sm' : 'bg-white border-gray-100 text-gray-400 hover:border-gray-200 hover:text-gray-600 shadow-sm'}`}
                         >
-                            <Bell className={`w-8 h-8 ${badgeCount > 0 ? 'animate-[bounce_2s_infinite] text-orange-500' : ''}`} />
+                            <Bell className={`w-6 h-6 ${badgeCount > 0 ? 'animate-[bounce_2s_infinite] text-orange-500' : ''}`} />
                             {badgeCount > 0 && (
-                                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[12px] font-black h-7 w-7 rounded-full flex items-center justify-center shadow-lg border-2 border-white animate-in zoom-in-0">
+                                <span className="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] font-bold h-5 w-5 rounded-full flex items-center justify-center shadow-md border-2 border-white">
                                     {badgeCount}
                                 </span>
                             )}
@@ -166,38 +166,38 @@ const DoctorConsultations = () => {
                         )}
                     </div>
 
-                    <button className="bg-blue-600 text-white px-10 py-5 rounded-3xl font-black text-lg hover:bg-blue-700 shadow-2xl shadow-blue-600/20 transition-all active:scale-[0.98] flex items-center gap-4 group">
-                        <Calendar className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                    <button className="bg-blue-600 text-white px-6 py-3 rounded-2xl font-bold text-sm hover:bg-blue-700 shadow-xl shadow-blue-600/10 transition-all active:scale-[0.98] flex items-center gap-2 group">
+                        <Calendar className="w-5 h-5 group-hover:scale-110 transition-transform" />
                         Schedule New
                     </button>
                 </div>
             </header>
 
-            <div className="bg-white rounded-[3rem] border border-gray-100 shadow-2xl shadow-gray-200/40 overflow-hidden">
-                <div className="p-10 border-b border-gray-50 flex items-center justify-between bg-white/50 backdrop-blur-sm">
-                    <h3 className="font-bold text-xl text-gray-900 tracking-tight">Visit Pipeline</h3>
-                    <div className="flex items-center gap-3 text-sm font-black text-blue-700 bg-blue-50 px-6 py-3 rounded-2xl border border-blue-100/50">
-                        <Clock className="w-5 h-5" />
+            <div className="bg-white rounded-[2rem] border border-gray-100 shadow-xl shadow-gray-200/40 overflow-hidden">
+                <div className="p-6 border-b border-gray-50 flex items-center justify-between bg-white/50 backdrop-blur-sm">
+                    <h3 className="font-bold text-lg text-gray-900 tracking-tight">Visit Pipeline</h3>
+                    <div className="flex items-center gap-2 text-[11px] font-black text-blue-700 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100/50">
+                        <Clock className="w-4 h-4" />
                         {new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}
                     </div>
                 </div>
 
                 <div className="divide-y divide-gray-50">
                     {consultations.length > 0 ? consultations.map((consult) => (
-                        <div key={consult.id} className="p-10 hover:bg-gray-50/50 transition-all flex items-center gap-10 group relative overflow-hidden">
+                        <div key={consult.id} className="p-6 hover:bg-gray-50/50 transition-all flex items-center gap-6 group relative overflow-hidden">
                             <div className="absolute left-0 top-0 bottom-0 w-1 bg-transparent group-hover:bg-blue-500 transition-colors"></div>
 
-                            <div className="flex flex-col items-center min-w-[100px]">
-                                <span className="text-2xl font-black text-gray-900 tracking-tighter">{consult.time}</span>
-                                <span className="text-[10px] text-gray-400 font-black uppercase tracking-widest mt-1 opacity-70 italic">{consult.date}</span>
+                            <div className="flex flex-col items-center min-w-[80px]">
+                                <span className="text-xl font-black text-gray-900 tracking-tighter">{consult.time}</span>
+                                <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mt-1 opacity-70">{consult.date}</span>
                             </div>
 
                             <div className="relative">
-                                <div className="h-20 w-20 rounded-[2rem] overflow-hidden shadow-2xl group-hover:scale-105 transition-transform duration-700">
+                                <div className="h-14 w-14 rounded-2xl overflow-hidden shadow-md group-hover:scale-105 transition-transform duration-700">
                                     <img src={consult.img} alt={consult.patient} className="h-full w-full object-cover" />
                                 </div>
-                                <div className="absolute -bottom-1 -right-1 bg-white p-1.5 rounded-2xl shadow-xl">
-                                    <div className="h-4 w-4 bg-green-500 rounded-full border-[3px] border-white"></div>
+                                <div className="absolute -bottom-1 -right-1 bg-white p-1 rounded-xl shadow-lg">
+                                    <div className="h-3 w-3 bg-green-500 rounded-full border-2 border-white"></div>
                                 </div>
                             </div>
 

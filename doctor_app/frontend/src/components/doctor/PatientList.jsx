@@ -25,11 +25,11 @@ const PatientList = () => {
     };
 
     return (
-        <div className="max-w-7xl mx-auto p-6 space-y-8 animate-fade-in">
+        <div className="max-w-7xl mx-auto p-4 md:p-6 space-y-6 animate-fade-in">
             {/* Header & Search */}
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-900">Patient List</h1>
+                    <h1 className="text-xl font-bold text-gray-900">Patient List</h1>
                     <p className="text-gray-500">Manage your assigned patients</p>
                 </div>
 
@@ -38,7 +38,7 @@ const PatientList = () => {
                     <input
                         type="text"
                         placeholder="Search patients..."
-                        className="w-full pl-12 pr-4 py-3 rounded-2xl border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
+                        className="w-full pl-12 pr-4 py-2.5 rounded-2xl border border-gray-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -50,11 +50,11 @@ const PatientList = () => {
                 {filteredPatients.map((patient) => (
                     <div
                         key={patient.id}
-                        className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 group cursor-pointer relative overflow-hidden"
-                        onClick={() => navigate(`/doctor/patients/${patient.id}`)}
+                        className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300 group cursor-pointer relative overflow-hidden"
+                        onClick={() => navigate(`/patients/${patient.id}`)}
                     >
                         <div className="flex items-start gap-4">
-                            <div className="h-16 w-16 rounded-full bg-gray-100 flex items-center justify-center text-2xl font-bold text-gray-600 group-hover:bg-blue-500/10 group-hover:text-blue-600 transition-colors">
+                            <div className="h-12 w-12 rounded-full bg-gray-100 flex items-center justify-center text-xl font-bold text-gray-600 group-hover:bg-blue-500/10 group-hover:text-blue-600 transition-colors">
                                 {patient.name.charAt(0)}
                             </div>
 
@@ -72,7 +72,7 @@ const PatientList = () => {
                                 {/* TwilioComm: Call + SMS */}
                                 <TwilioComm patient={{ id: patient.id, name: patient.name, phone: patient.phone || '' }} />
                                 <button className="p-2 hover:bg-gray-100 rounded-full text-gray-400 hover:text-blue-600 transition-colors" title="View Details"
-                                    onClick={e => { e.stopPropagation(); navigate(`/doctor/patients/${patient.id}`); }}
+                                    onClick={e => { e.stopPropagation(); navigate(`/patients/${patient.id}`); }}
                                 >
                                     <Eye className="w-5 h-5" />
                                 </button>

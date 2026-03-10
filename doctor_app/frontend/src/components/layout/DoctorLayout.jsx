@@ -15,13 +15,14 @@ const DoctorLayout = () => {
         { icon: Users, label: 'Patient Records', path: '/patients' },
         { icon: Calendar, label: 'Consultations', path: '/consultations', badge: 3 },
         { icon: Phone, label: 'Communications', path: '/communications' },
+        { icon: FileText, label: 'Scan Analysis', path: '/scan-analysis' },
     ];
 
     return (
         <div className="flex min-h-screen bg-gray-50 font-sans relative">
             {/* Sidebar (Desktop) */}
-            <aside className="hidden md:flex flex-col w-72 bg-white border-r border-gray-100 p-6 fixed h-full z-20">
-                <div className="flex items-center gap-3 mb-10 px-2">
+            <aside className="hidden md:flex flex-col w-64 bg-white border-r border-gray-100 p-5 fixed h-full z-20">
+                <div className="flex items-center gap-3 mb-8 px-2">
                     <div className="h-10 w-10 bg-gradient-to-tr from-blue-500 to-indigo-700 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20 text-white font-bold text-xl">
                         MA
                     </div>
@@ -36,7 +37,7 @@ const DoctorLayout = () => {
                         <button
                             key={item.path}
                             onClick={() => navigate(item.path)}
-                            className={`w-full flex items-center justify-between p-4 rounded-2xl transition-all duration-300 group ${location.pathname.startsWith(item.path)
+                            className={`w-full flex items-center justify-between p-3.5 rounded-2xl transition-all duration-300 group ${location.pathname.startsWith(item.path)
                                 ? 'bg-blue-50 text-blue-700 font-bold shadow-sm'
                                 : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
                                 }`}

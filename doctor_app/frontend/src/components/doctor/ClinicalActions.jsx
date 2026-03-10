@@ -9,25 +9,25 @@ const ClinicalActions = () => {
             <div className="p-2 bg-gray-50/50 border-b border-gray-200 flex p-1">
                 <button
                     onClick={() => setActiveTab('prescription')}
-                    className={`flex-1 py-3 text-sm font-bold rounded-xl transition-all ${activeTab === 'prescription' ? 'bg-white shadow-sm text-blue-600' : 'text-gray-500 hover:bg-gray-50'}`}
+                    className={`flex-1 py-1.5 text-xs font-bold rounded-xl transition-all ${activeTab === 'prescription' ? 'bg-white shadow-sm text-blue-600' : 'text-gray-500 hover:bg-gray-50'}`}
                 >
-                    Add Prescription
+                    Prescription
                 </button>
                 <button
                     onClick={() => setActiveTab('tests')}
-                    className={`flex-1 py-3 text-sm font-bold rounded-xl transition-all ${activeTab === 'tests' ? 'bg-white shadow-sm text-green-600' : 'text-gray-500 hover:bg-gray-50'}`}
+                    className={`flex-1 py-1.5 text-xs font-bold rounded-xl transition-all ${activeTab === 'tests' ? 'bg-white shadow-sm text-green-600' : 'text-gray-500 hover:bg-gray-50'}`}
                 >
-                    Order Tests
+                    Tests
                 </button>
                 <button
                     onClick={() => setActiveTab('notes')}
-                    className={`flex-1 py-3 text-sm font-bold rounded-xl transition-all ${activeTab === 'notes' ? 'bg-white shadow-sm text-gray-800' : 'text-gray-500 hover:bg-gray-50'}`}
+                    className={`flex-1 py-1.5 text-xs font-bold rounded-xl transition-all ${activeTab === 'notes' ? 'bg-white shadow-sm text-gray-800' : 'text-gray-500 hover:bg-gray-50'}`}
                 >
-                    Clinical Notes
+                    Notes
                 </button>
             </div>
 
-            <div className="p-6 flex-1">
+            <div className="p-4 flex-1">
                 {activeTab === 'prescription' && (
                     <div className="space-y-4 animate-fade-in">
                         <div>

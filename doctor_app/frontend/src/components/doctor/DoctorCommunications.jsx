@@ -407,15 +407,15 @@ const DoctorCommunications = () => {
 
             {/* ── Page Header ── */}
             <div className="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-20">
-                <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-900 tracking-tight flex items-center gap-2">
+                        <h1 className="text-xl font-bold text-gray-900 tracking-tight flex items-center gap-2">
                             <span className="inline-flex items-center justify-center h-8 w-8 rounded-lg bg-gradient-to-br from-blue-500 to-emerald-500 shadow">
                                 <Phone className="w-4 h-4 text-white" />
                             </span>
                             Communications
                         </h1>
-                        <p className="text-sm text-gray-500 mt-0.5">Call or send SMS to patients directly from the portal via Twilio</p>
+                        <p className="text-xs text-gray-500 mt-0.5">Call or send SMS to patients directly from the portal via Twilio</p>
                     </div>
                     <button
                         onClick={() => fetchPatients(true)}
@@ -428,8 +428,8 @@ const DoctorCommunications = () => {
             </div>
 
             {/* ── Trial Warning Banner (always visible) ── */}
-            <div className="max-w-7xl mx-auto px-6 pt-5">
-                <div className="flex items-start gap-3 p-4 bg-orange-50 border border-orange-200 rounded-2xl">
+            <div className="max-w-7xl mx-auto px-4 md:px-6 pt-4">
+                <div className="flex items-start gap-3 p-3 bg-orange-50 border border-orange-200 rounded-2xl">
                     <div className="h-8 w-8 rounded-lg bg-orange-100 flex items-center justify-center shrink-0">
                         <Clock className="w-4 h-4 text-orange-500" />
                     </div>
@@ -452,8 +452,8 @@ const DoctorCommunications = () => {
                 </div>
             </div>
 
-            <div className="max-w-7xl mx-auto px-6 py-6">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            <div className="max-w-7xl mx-auto px-4 md:px-6 py-4">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
                     {/* ── LEFT: Patient list ── */}
                     <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
@@ -508,7 +508,7 @@ const DoctorCommunications = () => {
                         ) : (
                             <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
                                 {/* Patient hero */}
-                                <div className="bg-gradient-to-r from-blue-600 to-indigo-500 p-6">
+                                <div className="bg-gradient-to-r from-blue-600 to-indigo-500 p-4">
                                     <div className="flex items-center gap-4">
                                         <div className="h-14 w-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-2xl font-bold text-white shrink-0">
                                             {selected.name.charAt(0).toUpperCase()}
@@ -540,7 +540,7 @@ const DoctorCommunications = () => {
                                 <div className="flex border-b border-gray-100 bg-gray-50/40">
                                     <button
                                         onClick={() => setTab('sms')}
-                                        className={`flex-1 flex items-center justify-center gap-2 py-4 text-sm font-bold border-b-2 transition-all
+                                        className={`flex-1 flex items-center justify-center gap-2 py-3 text-sm font-bold border-b-2 transition-all
                                             ${tab === 'sms' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-400 hover:text-gray-700'}`}
                                     >
                                         <MessageSquare className="w-4 h-4" /> Send SMS
@@ -555,7 +555,7 @@ const DoctorCommunications = () => {
                                 </div>
 
                                 {/* Panel */}
-                                <div className="p-6">
+                                <div className="p-4">
                                     {tab === 'sms'
                                         ? <SMSPanel key={`sms-${selected.id}`} patient={selected} />
                                         : <CallPanel key={`call-${selected.id}`} patient={selected} />}

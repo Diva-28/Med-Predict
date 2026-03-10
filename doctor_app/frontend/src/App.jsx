@@ -9,6 +9,7 @@ import PatientSummary from './components/doctor/PatientSummary';
 import DoctorHome from './components/doctor/DoctorHome';
 import DoctorConsultations from './components/doctor/DoctorConsultations';
 import DoctorCommunications from './components/doctor/DoctorCommunications';
+import ScanReportAnalysis from './components/doctor/ScanReportAnalysis';
 
 const PrivateRoute = ({ children }) => {
   const { user, loading } = useAuth();
@@ -65,6 +66,7 @@ function App() {
               <Route path="patients/:id" element={<PatientSummary />} />
               <Route path="consultations" element={<DoctorConsultations />} />
               <Route path="communications" element={<DoctorCommunications />} />
+              <Route path="scan-analysis" element={<ScanReportAnalysis />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" />} />

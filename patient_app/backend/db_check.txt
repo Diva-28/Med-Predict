@@ -1,0 +1,2 @@
+PATIENT_EMAIL: patient@medassist.com | ROLE: UserRole.patient
+DOCTOR_EMAIL: doctor@medassist.com | ROLE: UserRole.doctor

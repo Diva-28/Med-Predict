@@ -1,0 +1,3 @@
+patient@medassist.com : UserRole.patient
+doctor@medassist.com : UserRole.doctor
+chen@medassist.com : UserRole.doctor

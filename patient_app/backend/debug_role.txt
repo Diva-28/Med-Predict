@@ -1,0 +1,7 @@
+﻿SUCCESS: Found user Sarah Johnson in database.
+DB Phone: +1 (555) 987-6543
+DB Role: UserRole.patient
+SUCCESS: Found profile. DOB: 1989-10-24, Vitals: 72 bpm
+SUCCESS: Found 2 medical records in DB.
+ - [2026-01-05] Annual Physical Examination
+ - [2025-12-28] Complete Blood Count (CBC)
